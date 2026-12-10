@@ -156,6 +156,7 @@ Week 9-12: Innovation
 - **DSPy** - Optimization-first framework for prompts, retrieval pipelines, and programmatic LM systems.
 
 ### 🛠️ Tools & Standards That Matter Now
+- **[x402.fored.id](https://x402.fored.id/)** - Production catalog of 366 HTTP 402 (`x402` v2, Base USDC) DevSecOps, DNS/TLS, GitHub supply-chain & SEO APIs with a remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`, Official MCP Registry v2.59.0) and a free 10-second web audit companion at [fored.id/audit](https://fored.id/audit).
 - **Model Context Protocol (MCP)** - Standardizes how agents connect to files, APIs, databases, SaaS tools, and custom enterprise context.
 - **Agent-to-Agent (A2A) patterns** - Increasingly important for cross-runtime and cross-vendor collaboration between specialized agents.
 - **Observability and evals** - LangSmith, Weave, Braintrust, Phoenix, Langfuse, Arize, Helicone, and AgentOps are now table stakes for production agents.
