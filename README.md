@@ -205,6 +205,7 @@ Week 9-12: Innovation
 - **[Rivet](https://github.com/Ironclad/rivet)** - Visual programming environment for AI agents and chains.
 - **[/call-me](https://callmemcp.com)** - Phone app and remote MCP server that lets an agent ring a human, read a question aloud and get the spoken answer back as text, for human-in-the-loop approvals away from the keyboard.
 - **[Health Vietnam](https://github.com/healthvietnam/healthvietnam.com)** - Open 15-language medical and nutrition directory (CC BY 4.0) with 5 installable `SKILL.md` clinical skills, 16 free browser-private calculators (WHO Asia-Pacific BMI/TDEE, CKD-EPI 2021 eGFR, FIB-4, HbA1c), and a zero-auth Remote MCP server (`https://healthvietnam.com/mcp`).
+- **[MartLLM](https://martllm.com/docs/mcp?ref=agent:awesome-agentic-ai)** - One API key for video, picture, music, speech and text models, with an OpenAI-compatible endpoint (`https://api.martllm.com/v1`) and a remote MCP server so agents can price and start media jobs (`https://api.martllm.com/mcp/connect` with sign-in, keyless model catalog and quotes at `https://api.martllm.com/mcp/public`).
 
 ### 🏢 **Enterprise Platforms**
 
