@@ -9,7 +9,7 @@ from src.orchestrator import MultiAgentOrchestrator
 def main():
     orchestrator = MultiAgentOrchestrator()
     print("🤝 Initializing Multi-Agent Collaboration Session...\n")
-    
+
     objective = "Deploy a secure microservice with automated testing and code review"
     result = orchestrator.run_collaboration(objective)
     print("\n✅ Multi-Agent Collaboration Session Finished:")

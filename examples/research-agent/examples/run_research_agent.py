@@ -10,7 +10,7 @@ def main():
     agent = ResearchAgent()
     topic = "Model Context Protocol (MCP) in Multi-Agent Production Systems"
     print(f"🔬 Starting Research on: '{topic}'...\n")
-    
+
     result = agent.conduct_research(topic)
     print(result["report_markdown"])
 

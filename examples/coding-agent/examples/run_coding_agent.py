@@ -9,7 +9,7 @@ from src.coding_agent import CodingAgent
 def main():
     agent = CodingAgent()
     print("🤖 Coding Agent initialized.\n")
-    
+
     # Generate code
     prompt = "Create a REST API for user management in Python using Flask"
     result = agent.generate_code(prompt, language="python", framework="flask")
@@ -17,7 +17,7 @@ def main():
     print("-" * 50)
     print(result["code"])
     print("-" * 50)
-    
+
     # Review code
     print("\n🔍 Running CodeRabbit-style Automated Code Review:")
     review = agent.review_code(result["code"])

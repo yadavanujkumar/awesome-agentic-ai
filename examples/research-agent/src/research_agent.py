@@ -3,8 +3,8 @@ Research Agent Implementation
 Performs multi-step query planning, knowledge synthesis, citation extraction, and report generation.
 """
 
-from typing import Dict, Any, List, Optional
 from datetime import datetime, timezone
+from typing import Any, Dict, List
 
 class ResearchAgent:
     def __init__(self, model_name: str = "gpt-4o-mini"):

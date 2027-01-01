@@ -1,10 +1,10 @@
 """Conversation Memory Manager"""
-from typing import List, Dict, Any
 from datetime import datetime, timezone
+from typing import Any, Dict, List
 
 class ConversationMemory:
     """Manages short-term conversation context and history"""
-    
+
     def __init__(self, max_history: int = 20):
         self.max_history = max_history
         self._history: List[Dict[str, Any]] = []

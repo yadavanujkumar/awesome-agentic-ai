@@ -6,7 +6,7 @@ Includes Code Generation, AST Validation, Automated Code Review (CodeRabbit styl
 
 import ast
 import os
-from typing import Dict, Any, List, Optional
+from typing import Any, Dict, Optional
 
 class CodingAgent:
     def __init__(self, model_name: str = "gpt-4o-mini", api_key: Optional[str] = None):
@@ -65,7 +65,7 @@ if __name__ == "__main__":
         """
         findings = []
         syntax_check = self.validate_syntax(code)
-        
+
         if not syntax_check["valid"]:
             findings.append({
                 "severity": "critical",

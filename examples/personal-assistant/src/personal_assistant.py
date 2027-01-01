@@ -3,13 +3,14 @@ Main Personal Assistant Agent
 Orchestrates Intent Classification, Tool Execution, and Context Management.
 """
 
-from typing import Dict, Any, Optional
-from src.utils.config import AssistantConfig
+from typing import Any, Dict, Optional
+
 from src.memory.conversation_memory import ConversationMemory
 from src.tools.calendar_tool import CalendarTool
 from src.tools.email_tool import EmailTool
-from src.tools.task_tool import TaskTool
 from src.tools.search_tool import SearchTool
+from src.tools.task_tool import TaskTool
+from src.utils.config import AssistantConfig
 
 class PersonalAssistant:
     def __init__(self, config: Optional[AssistantConfig] = None):
@@ -24,7 +25,7 @@ class PersonalAssistant:
         """Classify user intent and route to appropriate tools"""
         prompt_lower = user_prompt.lower()
         self.memory.add_message("user", user_prompt)
-        
+
         response_data: Dict[str, Any] = {}
 
         # Intent detection heuristic (can be backed by LLM tool calling)
