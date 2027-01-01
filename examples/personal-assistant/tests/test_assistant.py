@@ -1,4 +1,3 @@
-import pytest
 import sys
 from pathlib import Path
 
@@ -6,6 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from src.personal_assistant import PersonalAssistant
+
 
 def test_calendar_scheduling():
     assistant = PersonalAssistant()

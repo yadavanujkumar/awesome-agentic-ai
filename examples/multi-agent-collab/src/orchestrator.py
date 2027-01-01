@@ -3,7 +3,8 @@ Multi-Agent Collaboration Framework
 Demonstrates Hierarchical Orchestrator Pattern with Planner, Worker, and Reviewer Agents.
 """
 
-from typing import List, Dict, Any
+from typing import Any, Dict, List
+
 
 class PlannerAgent:
     def create_plan(self, objective: str) -> List[Dict[str, str]]:

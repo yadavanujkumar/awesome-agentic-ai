@@ -4,8 +4,16 @@ Guide to selecting agent frameworks, with a clear split between what is availabl
 
 ## Repository Coverage (Current)
 
-- ✅ **LangChain / LangGraph guide available in-repo**: [./langchain/](./langchain/)
-- 📝 Other framework guides are tracked as future contributions (not yet included as local directories).
+- ✅ **LangChain**: [./langchain/](./langchain/)
+- ✅ **LangGraph**: [./langgraph/](./langgraph/)
+- ✅ **Microsoft Agent Framework**: [./microsoft-agent-framework/](./microsoft-agent-framework/)
+- ✅ **Google ADK**: [./google-adk/](./google-adk/)
+- ✅ **OpenAI Agents SDK**: [./openai-agents/](./openai-agents/)
+- ✅ **PydanticAI (v2)**: [./pydantic-ai/](./pydantic-ai/)
+- ✅ **CrewAI**: [./crewai/](./crewai/)
+- ✅ **LlamaIndex**: [./llamaindex/](./llamaindex/)
+- ✅ **Smolagents**: [./smolagents/](./smolagents/)
+- ✅ **DSPy**: [./dspy/](./dspy/)
 
 ## Recommended 2026 Evaluation Shortlist
 

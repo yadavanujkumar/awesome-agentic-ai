@@ -1,6 +1,6 @@
 """Calendar management tool for scheduling and conflict checking"""
-from typing import List, Dict, Any, Optional
-from datetime import datetime
+from typing import Any, Dict, List
+
 
 class CalendarTool:
     def __init__(self):

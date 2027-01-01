@@ -1,0 +1,212 @@
+{
+  "sections": {
+    "frameworks": [
+      {
+        "title": "CrewAI Guide",
+        "path": "frameworks/crewai/README.md"
+      },
+      {
+        "title": "DSPy Guide",
+        "path": "frameworks/dspy/README.md"
+      },
+      {
+        "title": "Google Agent Development Kit (ADK) Guide",
+        "path": "frameworks/google-adk/README.md"
+      },
+      {
+        "title": "LangChain & LangGraph Framework Guide",
+        "path": "frameworks/langchain/README.md"
+      },
+      {
+        "title": "LangGraph Guide",
+        "path": "frameworks/langgraph/README.md"
+      },
+      {
+        "title": "LlamaIndex Guide",
+        "path": "frameworks/llamaindex/README.md"
+      },
+      {
+        "title": "Microsoft Agent Framework Guide",
+        "path": "frameworks/microsoft-agent-framework/README.md"
+      },
+      {
+        "title": "OpenAI Agents SDK Guide",
+        "path": "frameworks/openai-agents/README.md"
+      },
+      {
+        "title": "PydanticAI Guide",
+        "path": "frameworks/pydantic-ai/README.md"
+      },
+      {
+        "title": "Frameworks",
+        "path": "frameworks/README.md"
+      },
+      {
+        "title": "Smolagents Guide",
+        "path": "frameworks/smolagents/README.md"
+      }
+    ],
+    "resources/cheat-sheets": [
+      {
+        "title": "Agent Evals & Production Sandboxing Cheat Sheet",
+        "path": "resources/cheat-sheets/agent-evals-and-sandboxing.md"
+      },
+      {
+        "title": "February 2026 Agent Patterns and Architectures Cheat Sheet",
+        "path": "resources/cheat-sheets/agent-patterns-2026.md"
+      },
+      {
+        "title": "Agent Architecture Patterns Cheat Sheet",
+        "path": "resources/cheat-sheets/agent-patterns.md"
+      },
+      {
+        "title": "OWASP Agentic AI Security Cheat Sheet (2026)",
+        "path": "resources/cheat-sheets/agent-security-owasp-2026.md"
+      },
+      {
+        "title": "Browser & Computer-Use Agents Cheat Sheet",
+        "path": "resources/cheat-sheets/browser-and-computer-use.md"
+      },
+      {
+        "title": "CodeRabbit AI Code Review & Agentic Review Workflows",
+        "path": "resources/cheat-sheets/coderabbit-code-review.md"
+      },
+      {
+        "title": "Multi-Agent Communication Protocols",
+        "path": "resources/cheat-sheets/communication-protocols.md"
+      },
+      {
+        "title": "Context & Cost Engineering Cheat Sheet",
+        "path": "resources/cheat-sheets/context-and-cost-engineering.md"
+      },
+      {
+        "title": "Enterprise AI Agent Deployment Guide (2026)",
+        "path": "resources/cheat-sheets/enterprise-deployment-2026.md"
+      },
+      {
+        "title": "Framework Comparison Cheat Sheet",
+        "path": "resources/cheat-sheets/framework-comparison.md"
+      },
+      {
+        "title": "Agent Memory Architectures Cheat Sheet",
+        "path": "resources/cheat-sheets/memory-architectures.md"
+      },
+      {
+        "title": "March 2026 Model Selection Guide (Historical / Archived)",
+        "path": "resources/cheat-sheets/model-selection-march-2026.md"
+      },
+      {
+        "title": "Production Agent Post-Mortems & Failure Modes",
+        "path": "resources/cheat-sheets/production-post-mortems.md"
+      },
+      {
+        "title": "Prompt Engineering for Agents Cheat Sheet",
+        "path": "resources/cheat-sheets/prompt-engineering.md"
+      },
+      {
+        "title": "Tool Integration Guide",
+        "path": "resources/cheat-sheets/tool-integration.md"
+      }
+    ],
+    "tutorials": [
+      {
+        "title": "Advanced Tutorials",
+        "path": "tutorials/advanced/README.md"
+      },
+      {
+        "title": "Tutorial 1: Introduction to AI Agents",
+        "path": "tutorials/beginner/01-introduction-to-agents/README.md"
+      },
+      {
+        "title": "Tutorial 2: Building Your First Agent with LangChain",
+        "path": "tutorials/beginner/02-first-agent-langchain/README.md"
+      },
+      {
+        "title": "Tutorial 3: Agent Memory and State Management",
+        "path": "tutorials/beginner/03-memory-and-state/README.md"
+      },
+      {
+        "title": "Tutorial 4: Tool Integration and Function Calling",
+        "path": "tutorials/beginner/04-tool-integration/README.md"
+      },
+      {
+        "title": "Tutorial 5: Prompt Engineering for Agents",
+        "path": "tutorials/beginner/05-prompt-engineering/README.md"
+      },
+      {
+        "title": "Tutorial 6: Deploying Your First Agent",
+        "path": "tutorials/beginner/06-deployment/README.md"
+      },
+      {
+        "title": "Beginner Tutorials",
+        "path": "tutorials/beginner/README.md"
+      },
+      {
+        "title": "Tutorial 1: Multi-Agent Communication (MCP & A2A)",
+        "path": "tutorials/intermediate/01-multi-agent-communication/README.md"
+      },
+      {
+        "title": "Tutorial 2: Advanced Framework Patterns",
+        "path": "tutorials/intermediate/02-advanced-frameworks/README.md"
+      },
+      {
+        "title": "Tutorial 5: Production Monitoring, Evals & Debugging",
+        "path": "tutorials/intermediate/05-monitoring-debugging/README.md"
+      },
+      {
+        "title": "Intermediate Tutorials",
+        "path": "tutorials/intermediate/README.md"
+      },
+      {
+        "title": "Tutorials",
+        "path": "tutorials/README.md"
+      }
+    ],
+    "examples": [
+      {
+        "title": "A2A Agent Card & Task Lifecycle Demo (`1.0.0` Pattern)",
+        "path": "examples/a2a-demo/README.md"
+      },
+      {
+        "title": "February 2026 Agent Patterns Example",
+        "path": "examples/agent-patterns-2026/README.md"
+      },
+      {
+        "title": "March 2026 Agent Patterns Example (Historical Archive)",
+        "path": "examples/agent-patterns-march-2026/README.md"
+      },
+      {
+        "title": "Coding Agent Example",
+        "path": "examples/coding-agent/README.md"
+      },
+      {
+        "title": "Agent Trajectory & Safety Evals Demo",
+        "path": "examples/evals-demo/README.md"
+      },
+      {
+        "title": "Human-in-the-Loop (HITL) Approval Workflow Demo",
+        "path": "examples/hitl-workflow/README.md"
+      },
+      {
+        "title": "Stateless MCP Server Demo (`2026-07-28` Pattern)",
+        "path": "examples/mcp-demo/README.md"
+      },
+      {
+        "title": "Multi-Agent Collaboration Example",
+        "path": "examples/multi-agent-collab/README.md"
+      },
+      {
+        "title": "Personal Assistant Agent",
+        "path": "examples/personal-assistant/README.md"
+      },
+      {
+        "title": "Examples",
+        "path": "examples/README.md"
+      },
+      {
+        "title": "Research Agent Example",
+        "path": "examples/research-agent/README.md"
+      }
+    ]
+  }
+}

@@ -14,7 +14,7 @@ Welcome to the most comprehensive resource for **Agentic AI** - the cutting-edge
 
 ## 🎮 Interactive 3D Open-World Knowledge Multiverse (Live Web Experience)
 
-> 🚀 **Explore Agentic AI like never before!** Simply open [`index.html`](index.html) in any browser (desktop or mobile) &mdash; zero installations, zero API keys, and zero external downloads required!
+> 🚀 **Explore Agentic AI like never before!** Simply open [`index.html`](index.html) in any browser (desktop or mobile) &mdash; zero installations and zero API keys required (loads Tailwind CSS & Three.js via CDN on first open).
 
 Drive a customizable high-performance cyber roadster across **4 procedural multiverse worlds**, discover **28 3D architectural monuments** representing key agent frameworks, challenge yourself in **highway courier bounties**, race your personal **holographic ghost car**, squash roadside **code bugs**, and create cyberpunk music with the in-game **synthwave beat studio**.
 
@@ -237,15 +237,23 @@ awesome-agentic-ai/
 ├── 🛠️ frameworks/                 # Framework comparison + local framework guides
 │   ├── README.md                 # Ecosystem map and recommendations
 │   └── langchain/                # In-repo framework deep dive
-├── 🚀 examples/                   # Example agent projects and pattern collections
+├── 📂 examples/                   # Example agent projects, demos, and pattern collections
 │   ├── personal-assistant/
 │   ├── research-agent/
 │   ├── coding-agent/
 │   ├── multi-agent-collab/
+│   ├── mcp-demo/                  # Stateless MCP 2026-07-28 demo + tests
+│   ├── a2a-demo/                  # A2A 1.0.0 Agent Card & lifecycle demo + tests
+│   ├── hitl-workflow/             # Checkpointed HITL approval gate demo + tests
+│   ├── evals-demo/                # Trajectory, allowlist & citation evals + tests
 │   ├── agent-patterns-2026/
-│   └── agent-patterns-march-2026/
-├── 📖 resources/                  # Papers, cheat sheets, roadmaps, and references
+│   └── agent-patterns-march-2026/ # Historical archive
+├── 📖 resources/                  # Papers, 15 cheat sheets, roadmaps, and references
 ├── 🔧 tools/                      # Utility docs and tooling pointers
+├── ⚙️ scripts/                    # Setup scripts & sync_docs_to_html.py generator
+├── 📄 docs-index.json             # Generated catalog of 50+ repo markdown docs
+├── ⚙️ pyproject.toml              # Shared Ruff & pytest configuration
+├── 🤖 .coderabbit.yaml            # Automated AI code review config
 ├── 📋 CONTRIBUTING.md
 └── 📝 README.md
 ```
@@ -336,35 +344,44 @@ This script creates a complete development environment with all frameworks, exam
 
 ### 1. **Choose Your Framework**
 ```bash
-# For beginners - start with LangChain
+# For beginners & production stateful workflows - LangChain + LangGraph
 pip install langchain langchain-community langchain-openai langgraph
 
-# For multi-agent systems - try AutoGen  
-pip install autogen-agentchat==0.7.0 autogen-ext
+# For OpenAI Agents SDK
+pip install openai-agents>=0.30.0
 
-# For role-based agents - use CrewAI
-pip install crewai==1.1.0 crewai-tools
+# For Microsoft Agent Framework (successor to AutoGen / Semantic Kernel)
+# Legacy AutoGen maintenance package: pip install autogen-agentchat autogen-ext
 
-# For data-heavy applications - use LlamaIndex
-pip install llama-index==0.14.0 llama-index-core
+# For role-based agents - CrewAI
+pip install crewai>=1.15.56 crewai-tools>=1.15.56
 
-# For type-safe agents - try PydanticAI
-pip install pydantic-ai==0.6.0
+# For data-heavy applications - LlamaIndex
+pip install llama-index llama-index-core
 
-# For lightweight agents - use Smolagents
-pip install smolagents==2.1.0
+# For type-safe agents - PydanticAI
+pip install pydantic-ai
+
+# For Google Gemini & Agent Development Kit (ADK)
+pip install google-genai google-adk
+
+# For lightweight agents - Smolagents
+pip install smolagents>=1.26.2
+
+# For MCP (Model Context Protocol)
+pip install mcp
 
 # For monitoring and observability
-pip install langfuse==4.5.0 agentops==2.0.0
+pip install langfuse>=5.4.0 agentops
 ```
 
 ### 2. **Build Your First Agent**
 
 **Example 1: Customer Support Agent (Production-Ready)**
 ```python
-# Modern LangChain + LangGraph agent example
+# Modern LangChain + LangGraph agent example (v1+ API)
 from langchain_openai import ChatOpenAI
-from langgraph.prebuilt import create_react_agent
+from langchain.agents import create_agent
 from langchain_core.tools import tool
 from langchain_community.tools import DuckDuckGoSearchRun
 
@@ -396,47 +413,45 @@ def check_order_status(order_id: str) -> str:
 # Create customer support agent
 llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)  # Cost-effective for production
 tools = [search_knowledge_base, check_order_status, DuckDuckGoSearchRun()]
-agent = create_react_agent(llm, tools)
+agent = create_agent(llm, tools)
 
 # Real customer query example
 result = agent.invoke({
     "messages": [("user", "Hi, I need to check my order ORD-12345 and learn about your return policy")]
 })
 print(result['messages'][-1].content)
-# Output: "Your order ORD-12345 has been shipped and is expected to be delivered on Feb 15, 2026. 
+# Output: "Your order ORD-12345 has been shipped and is expected to be delivered on Mar 12, 2026. 
 #          Regarding our return policy, we accept returns within 30 days with the original receipt."
 ```
 
 **Example 2: Simple Calculator Agent**
 ```python
 from langchain_openai import ChatOpenAI
-from langgraph.prebuilt import create_react_agent
+from langchain.agents import create_agent
 from langchain_core.tools import tool
 
 @tool
 def calculator(expression: str) -> str:
     """Evaluate a mathematical expression safely."""
     try:
-        # Use ast.literal_eval for safer evaluation
-        # Only allow basic arithmetic operations
         import ast
         import operator
-        
+
         ops = {
             ast.Add: operator.add,
             ast.Sub: operator.sub,
             ast.Mult: operator.mul,
             ast.Div: operator.truediv,
         }
-        
+
         def eval_expr(node):
-            if isinstance(node, ast.Num):
-                return node.n
-            elif isinstance(node, ast.BinOp):
+            if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
+                return node.value
+            elif isinstance(node, ast.BinOp) and type(node.op) in ops:
                 return ops[type(node.op)](eval_expr(node.left), eval_expr(node.right))
             else:
                 raise ValueError(f"Unsupported operation: {node}")
-        
+
         node = ast.parse(expression, mode='eval')
         return str(eval_expr(node.body))
     except Exception as e:
@@ -444,7 +459,7 @@ def calculator(expression: str) -> str:
 
 # Create and run agent
 llm = ChatOpenAI(model="gpt-4o-mini", temperature=0)
-agent = create_react_agent(llm, [calculator])
+agent = create_agent(llm, [calculator])
 result = agent.invoke({"messages": [("user", "What is 25 * 4 + 10?")]})
 ```
 
@@ -490,7 +505,7 @@ result = sales_agent.run_sync(
     "I'm looking for a laptop for work and maybe some headphones",
     deps=context
 )
-print(result.data)
+print(result.output)
 ```
 
 **Alternative: PydanticAI (Type-Safe) - Production Example**
@@ -504,17 +519,17 @@ class MathResult(BaseModel):
     result: float
     explanation: str
 
-# Type-safe agent with structured outputs (v0.1.0+)
+# Type-safe agent with structured outputs (PydanticAI v2 API)
 # Used by fintech companies for reliable financial calculations
 agent = Agent(
     'openai:gpt-4o-mini',
-    result_type=MathResult,
+    output_type=MathResult,
     system_prompt='You are a helpful math assistant. Always show your work.'
 )
 
 result = agent.run_sync('What is 25 * 4 + 10?')
-print(f"Result: {result.data.result}")  # 110
-print(f"Explanation: {result.data.explanation}")
+print(f"Result: {result.output.result}")  # 110
+print(f"Explanation: {result.output.explanation}")
 # Output structured data: {"expression": "25 * 4 + 10", "result": 110.0, "explanation": "First multiply 25 by 4 to get 100, then add 10"}
 ```
 
@@ -547,7 +562,7 @@ print(result)
 - ⭐ Star this repository to stay updated
 - 🐛 Report issues or suggest improvements
 - 🤝 Contribute your own examples and tutorials
-- 💬 Join discussions in our [GitHub Discussions](https://github.com/yadavanujkumar/Agentic-AI-Resources/discussions)
+- 💬 Join discussions in our [GitHub Discussions](https://github.com/yadavanujkumar/awesome-agentic-ai/discussions)
 
 ---
 
@@ -666,14 +681,17 @@ It helps others discover this resource and motivates us to keep improving it.
 - 🏗️ **Frameworks**: [Framework Comparison Guide](./frameworks/README.md)
 
 ### 🔗 Quick Links
-- **[📊 Cheat Sheets](./resources/cheat-sheets/)** - Agent patterns, prompting, tools, communication, and enterprise deployment
+- **[📊 Cheat Sheets](./resources/cheat-sheets/)** - Agent patterns, prompting, tools, MCP/A2A protocols, OWASP ASI01–ASI10/AST10 security, evals & sandboxing, memory, context/cost engineering, browser/computer-use, and production post-mortems
+- **[🏗️ Framework Guides](./frameworks/)** - Local guides for LangChain, LangGraph, Microsoft Agent Framework, Google ADK, OpenAI Agents SDK, PydanticAI v2, CrewAI, LlamaIndex, Smolagents, and DSPy
+- **[🧪 Runnable Demos](./examples/)** - Offline-testable `mcp-demo`, `a2a-demo`, `hitl-workflow`, `evals-demo`, plus blueprint agents
+- **[📚 Intermediate Tutorials](./tutorials/intermediate/)** - Hands-on guides for multi-agent communication, advanced frameworks, and production monitoring/evals
 - **[🎥 Video Tutorials](./resources/README.md#🎥-video-resources)** - 150+ YouTube channels and playlists
 - **[📚 Books & Courses](./resources/README.md#📖-recommended-books)** - Comprehensive learning materials
 - **[🏆 Competitions](./resources/README.md#🏆-competitions-and-challenges)** - Active challenges and events
 - **[🔧 Development Tools](./tools/README.md#🛠️-development-tools)** - Debugging, monitoring, deployment
 - **[🎙️ Podcasts](./resources/README.md#🎙️-podcasts--audio-content)** - AI audio content and discussions
-- **🚀 [2026 Agent Patterns](./examples/agent-patterns-2026/)** - February 2026 implementation patterns
-- **🆕 [March 2026 Agent Patterns](./examples/agent-patterns-march-2026/)** - Historical 2026 implementation patterns and frameworks
+- **🚀 [2026 Agent Patterns](./examples/agent-patterns-2026/)** - Type-safe PydanticAI v2 implementation patterns
+- **📦 [March 2026 Agent Patterns (Archive)](./examples/agent-patterns-march-2026/)** - Historical early-2026 snapshot
 
 ### 📈 Repository Stats
 - **🌟 40+ Frameworks** covered with comprehensive guides (November 2026 update)
@@ -681,7 +699,9 @@ It helps others discover this resource and motivates us to keep improving it.
 - **🎥 160+ Video Resources** including tutorials and courses
 - **📖 30+ Books** with purchase links and descriptions
 - **🛠️ 100+ Tools** for development, monitoring, and deployment
-- **📋 9 Comprehensive Cheat Sheets** covering all aspects of agent development
+- **📋 15 Comprehensive Cheat Sheets** covering patterns, protocols (MCP `2026-07-28` & A2A `1.0.0`), OWASP ASI01–ASI10/AST10 security, evals & sandboxing, memory, context/cost engineering, browser agents, and post-mortems
+- **🏗️ 10 Local Framework Guides** (`frameworks/`) covering LangChain, LangGraph, Microsoft Agent Framework, Google ADK, OpenAI Agents SDK, PydanticAI v2, CrewAI, LlamaIndex, Smolagents, and DSPy
+- **🧪 9 Tested Example Suites** including offline-runnable `mcp-demo`, `a2a-demo`, `hitl-workflow`, and `evals-demo`
 - **🏆 20+ Competitions** and active challenges
 - **🌍 60+ Communities** and international events
 - **🆕 Latest November 2026 Updates** - OpenAI Responses API and Agents SDK, Microsoft Agent Framework, Google ADK, MCP, LangGraph, CrewAI, LlamaIndex Workflows, observability/evals, and durable execution patterns

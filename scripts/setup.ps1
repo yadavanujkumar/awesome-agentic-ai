@@ -1,4 +1,4 @@
-# PowerShell Agentic AI Development Environment Setup Script
+﻿# PowerShell Agentic AI Development Environment Setup Script
 # Run with: .\scripts\setup.ps1
 
 $ErrorActionPreference = "Stop"
@@ -48,9 +48,9 @@ python -m venv .venv
 Write-Host "⬆️ Upgrading pip..." -ForegroundColor Yellow
 python -m pip install --upgrade pip
 
-# Install core packages
+# Install core packages (modern late-2026 stack)
 Write-Host "📦 Installing core AI agent packages..." -ForegroundColor Yellow
-pip install langchain langchain-community langchain-openai pyautogen crewai llama-index pydantic pydantic-ai openai anthropic streamlit python-dotenv rich loguru simpleeval
+pip install langchain langchain-community langchain-openai langgraph openai-agents crewai llama-index pydantic pydantic-ai openai anthropic google-genai google-adk mcp langfuse streamlit python-dotenv rich loguru simpleeval
 
 # Create directory structure
 New-Item -ItemType Directory -Path "src\agents", "src\tools", "src\utils", "examples", "tests", "docs", "data", "logs" -Force | Out-Null
@@ -59,10 +59,33 @@ New-Item -ItemType Directory -Path "src\agents", "src\tools", "src\utils", "exam
 @"
 OPENAI_API_KEY=your_openai_api_key_here
 ANTHROPIC_API_KEY=your_anthropic_api_key_here
+GEMINI_API_KEY=your_gemini_api_key_here
 LANGCHAIN_API_KEY=your_langchain_api_key_here
+LANGFUSE_PUBLIC_KEY=your_langfuse_public_key_here
+LANGFUSE_SECRET_KEY=your_langfuse_secret_key_here
 DEFAULT_MODEL=gpt-4o-mini
 TEMPERATURE=0.7
 "@ | Set-Content -Path ".env.example"
+
+# Create a minimal runnable PydanticAI starter example
+@"
+from pydantic import BaseModel
+from pydantic_ai import Agent
+
+class PlanSummary(BaseModel):
+    steps: list[str]
+    recommendation: str
+
+agent = Agent(
+    "openai:gpt-4o-mini",
+    output_type=PlanSummary,
+    system_prompt="Provide concise, practical agentic AI learning steps.",
+)
+
+if __name__ == "__main__":
+    result = agent.run_sync("Give me a 3-step plan to build my first production AI agent.")
+    print(result.output.model_dump_json(indent=2))
+"@ | Set-Content -Path "examples\starter_agent.py"
 
 # Create requirements.txt
 pip freeze > requirements.txt
@@ -73,3 +96,4 @@ Write-Host "Next steps:" -ForegroundColor Cyan
 Write-Host "1. cd $projectName"
 Write-Host "2. .\.venv\Scripts\Activate.ps1"
 Write-Host "3. Copy-Item .env.example .env"
+Write-Host "4. python examples\starter_agent.py"

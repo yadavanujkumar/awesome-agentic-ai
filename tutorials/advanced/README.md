@@ -23,9 +23,9 @@ Cutting-edge research implementations, novel architectures, and expert-level age
 
 Explore and implement the latest agent architectures from top-tier conferences (NeurIPS, ICML, ICLR).
 
-- [📖 Read Tutorial](./01-novel-architectures/) *(Coming Soon)*
-- [📓 Research Notebook](./01-novel-architectures/research.ipynb) *(Coming Soon)*
-- [🔬 Experiments](./01-novel-architectures/experiments/) *(Coming Soon)*
+- 📖 Read Tutorial *(Planned — Contributions Welcome)*
+- 📓 Research Notebook *(Planned)*
+- 🔬 Experiments *(Planned)*
 
 ### Tutorial 2: Constitutional AI & Safety
 **Duration**: 6-8 hours  
@@ -33,9 +33,9 @@ Explore and implement the latest agent architectures from top-tier conferences (
 
 Implement advanced safety mechanisms and alignment techniques for production agent systems.
 
-- [📖 Read Tutorial](./02-constitutional-ai/) *(Coming Soon)*
-- [📓 Research Notebook](./02-constitutional-ai/research.ipynb) *(Coming Soon)*
-- [🛡️ Safety Protocols](./02-constitutional-ai/safety/) *(Coming Soon)*
+- 📖 Read Tutorial *(Planned — Contributions Welcome)*
+- 📓 Research Notebook *(Planned)*
+- 🛡️ Safety Protocols *(Planned)*
 
 ### Tutorial 3: Large-Scale Distributed Systems
 **Duration**: 10-12 hours  
@@ -43,9 +43,9 @@ Implement advanced safety mechanisms and alignment techniques for production age
 
 Design and implement massively scalable agent infrastructures using distributed computing patterns.
 
-- [📖 Read Tutorial](./03-distributed-systems/) *(Coming Soon)*
-- [📓 Architecture Notebook](./03-distributed-systems/architecture.ipynb) *(Coming Soon)*
-- [⚡ Performance Tests](./03-distributed-systems/benchmarks/) *(Coming Soon)*
+- 📖 Read Tutorial *(Planned — Contributions Welcome)*
+- 📓 Architecture Notebook *(Planned)*
+- ⚡ Performance Tests *(Planned)*
 
 ### Tutorial 4: Meta-Learning & Adaptation
 **Duration**: 8-10 hours  
@@ -53,9 +53,9 @@ Design and implement massively scalable agent infrastructures using distributed 
 
 Implement meta-learning algorithms that allow agents to quickly adapt to new tasks and environments.
 
-- [📖 Read Tutorial](./04-meta-learning/) *(Coming Soon)*
-- [📓 Research Notebook](./04-meta-learning/research.ipynb) *(Coming Soon)*
-- [🧠 Adaptation Experiments](./04-meta-learning/adaptation/) *(Coming Soon)*
+- 📖 Read Tutorial *(Planned — Contributions Welcome)*
+- 📓 Research Notebook *(Planned)*
+- 🧠 Adaptation Experiments *(Planned)*
 
 ### Tutorial 5: Emergent Behavior & Complex Systems
 **Duration**: 10-12 hours  
@@ -63,9 +63,9 @@ Implement meta-learning algorithms that allow agents to quickly adapt to new tas
 
 Study how complex behaviors emerge from simple agent interactions and learn to harness these phenomena.
 
-- [📖 Read Tutorial](./05-emergent-behavior/) *(Coming Soon)*
-- [📓 Simulation Notebook](./05-emergent-behavior/simulations.ipynb) *(Coming Soon)*
-- [🌐 Complex Systems](./05-emergent-behavior/systems/) *(Coming Soon)*
+- 📖 Read Tutorial *(Planned — Contributions Welcome)*
+- 📓 Simulation Notebook *(Planned)*
+- 🌐 Complex Systems *(Planned)*
 
 ### Tutorial 6: Research Publication & Open Source
 **Duration**: 12-15 hours  
@@ -73,9 +73,9 @@ Study how complex behaviors emerge from simple agent interactions and learn to h
 
 Learn how to conduct rigorous research, write academic papers, and contribute meaningfully to open source projects.
 
-- [📖 Read Tutorial](./06-research-contribution/) *(Coming Soon)*
-- [📝 Writing Guide](./06-research-contribution/paper-writing.md) *(Coming Soon)*
-- [🤝 Contribution Guide](./06-research-contribution/open-source.md) *(Coming Soon)*
+- 📖 Read Tutorial *(Planned — Contributions Welcome)*
+- 📝 Writing Guide *(Planned)*
+- 🤝 Contribution Guide *(Planned)*
 
 ---
 
@@ -211,7 +211,7 @@ Stay ahead of the curve by exploring:
 
 ---
 
-**Contact Research Program:**
-- Email: research@agentic-ai.dev
-- Discord: #advanced-research channel
-- Twitter: [@AgenticAIResearch](https://twitter.com/AgenticAIResearch)
+**Get Involved:**
+- [GitHub Discussions](https://github.com/yadavanujkumar/awesome-agentic-ai/discussions)
+- [GitHub Issues](https://github.com/yadavanujkumar/awesome-agentic-ai/issues)
+- [Contributing Guide](../../CONTRIBUTING.md)

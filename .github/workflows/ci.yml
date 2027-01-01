@@ -19,20 +19,26 @@ jobs:
           python-version: "3.11"
           cache: "pip"
 
-      - name: Install Linting Tools
+      - name: Install Linting & Test Tools
         run: |
           python -m pip install --upgrade pip
-          pip install ruff pytest
+          pip install ruff pytest python-dotenv pydantic pydantic-ai
 
       - name: Run Ruff Linting & Formatting Check
         run: |
           ruff check . --ignore E501
-        continue-on-error: true
 
       - name: Run Tests
         run: |
           pytest examples/personal-assistant/tests/ -v
-        continue-on-error: true
+          pytest examples/coding-agent/tests/ -v
+          pytest examples/research-agent/tests/ -v
+          pytest examples/multi-agent-collab/tests/ -v
+          pytest examples/mcp-demo/tests/ -v
+          pytest examples/a2a-demo/tests/ -v
+          pytest examples/hitl-workflow/tests/ -v
+          pytest examples/evals-demo/tests/ -v
+          pytest examples/agent-patterns-2026/tests/ -v
 
   link-check:
     runs-on: ubuntu-latest

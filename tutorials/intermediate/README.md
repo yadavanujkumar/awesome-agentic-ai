@@ -22,9 +22,7 @@ Advanced concepts and practical implementations for multi-agent systems and prod
 
 Learn how to build systems where multiple agents collaborate, coordinate, and share information effectively.
 
-- [📖 Read Tutorial](./01-multi-agent-communication/) *(Coming Soon)*
-- [📓 Jupyter Notebook](./01-multi-agent-communication/tutorial.ipynb) *(Coming Soon)*
-- [💻 Code Examples](./01-multi-agent-communication/examples/) *(Coming Soon)*
+- [📖 Read Tutorial](./01-multi-agent-communication/) *(Available)*
 
 ### Tutorial 2: Advanced Framework Patterns
 **Duration**: 5-6 hours  
@@ -32,17 +30,15 @@ Learn how to build systems where multiple agents collaborate, coordinate, and sh
 
 Master the leading multi-agent frameworks and understand when to use each approach, including the latest 2026 releases.
 
-- [📖 Read Tutorial](./02-advanced-frameworks/) *(Coming Soon)*
-- [📓 Jupyter Notebook](./02-advanced-frameworks/tutorial.ipynb) *(Coming Soon)*
-- [💻 Code Examples](./02-advanced-frameworks/examples/) *(Coming Soon)*
+- [📖 Read Tutorial](./02-advanced-frameworks/) *(Available)*
 
 **Framework Coverage:**
-- **OpenAI Swarm**: Lightweight multi-agent coordination (new 2026)
-- **AutoGen 2.0**: Enhanced conversation patterns and AutoGen Studio
-- **CrewAI**: Role-based team collaboration with latest features
-- **LangGraph**: Stateful agent workflows and complex state management
+- **OpenAI Agents SDK**: Lightweight multi-agent coordination and handoffs (supersedes experimental OpenAI Swarm)
+- **Microsoft Agent Framework 1.0**: Production successor unifying AutoGen and Semantic Kernel
+- **CrewAI**: Role-based team collaboration with crews and flows
+- **LangGraph**: Stateful agent workflows, checkpointing, and human-in-the-loop control
 - **DSPy**: Systematic prompt optimization and LM programming
-- **PydanticAI**: Type-safe agent development patterns
+- **PydanticAI (v2)**: Type-safe agent development with `output_type` / `result.output`
 
 ### Tutorial 3: Scalable Agent Architectures
 **Duration**: 6-7 hours  
@@ -50,9 +46,9 @@ Master the leading multi-agent frameworks and understand when to use each approa
 
 Design and implement agents that can scale horizontally and handle thousands of concurrent users.
 
-- [📖 Read Tutorial](./03-scalable-architectures/) *(Coming Soon)*
-- [📓 Jupyter Notebook](./03-scalable-architectures/tutorial.ipynb) *(Coming Soon)*
-- [💻 Code Examples](./03-scalable-architectures/examples/) *(Coming Soon)*
+- 📖 Read Tutorial *(Planned — Contributions Welcome)*
+- 📓 Jupyter Notebook *(Planned)*
+- 💻 Code Examples *(Planned)*
 
 ### Tutorial 4: Advanced Planning & Reasoning
 **Duration**: 5-6 hours  
@@ -60,9 +56,9 @@ Design and implement agents that can scale horizontally and handle thousands of 
 
 Implement sophisticated reasoning systems that can break down complex tasks and execute them systematically.
 
-- [📖 Read Tutorial](./04-planning-reasoning/) *(Coming Soon)*
-- [📓 Jupyter Notebook](./04-planning-reasoning/tutorial.ipynb) *(Coming Soon)*
-- [💻 Code Examples](./04-planning-reasoning/examples/) *(Coming Soon)*
+- 📖 Read Tutorial *(Planned — Contributions Welcome)*
+- 📓 Jupyter Notebook *(Planned)*
+- 💻 Code Examples *(Planned)*
 
 ### Tutorial 5: Production Monitoring & Debugging
 **Duration**: 4-5 hours  
@@ -70,9 +66,7 @@ Implement sophisticated reasoning systems that can break down complex tasks and 
 
 Build robust monitoring systems and learn advanced debugging techniques for multi-agent systems using the latest observability tools.
 
-- [📖 Read Tutorial](./05-monitoring-debugging/) *(Coming Soon)*
-- [📓 Jupyter Notebook](./05-monitoring-debugging/tutorial.ipynb) *(Coming Soon)*
-- [💻 Code Examples](./05-monitoring-debugging/examples/) *(Coming Soon)*
+- [📖 Read Tutorial](./05-monitoring-debugging/) *(Available)*
 
 **Tools Covered:**
 - **LangSmith**: Advanced LangChain application monitoring and debugging
@@ -88,9 +82,9 @@ Build robust monitoring systems and learn advanced debugging techniques for mult
 
 Learn how to integrate agents with CRM, ERP, and other enterprise systems while maintaining security and compliance.
 
-- [📖 Read Tutorial](./06-enterprise-integration/) *(Coming Soon)*
-- [📓 Jupyter Notebook](./06-enterprise-integration/tutorial.ipynb) *(Coming Soon)*
-- [💻 Code Examples](./06-enterprise-integration/examples/) *(Coming Soon)*
+- 📖 Read Tutorial *(Planned — Contributions Welcome)*
+- 📓 Jupyter Notebook *(Planned)*
+- 💻 Code Examples *(Planned)*
 
 ---
 
@@ -150,6 +144,6 @@ After completing intermediate tutorials:
 
 ---
 
-**Ready to advance your skills?** Start with [Multi-Agent Communication](./01-multi-agent-communication/) when available.
+**Ready to advance your skills?** Contribute a tutorial module via [CONTRIBUTING.md](../../CONTRIBUTING.md) or explore the [existing multi-agent examples](../../examples/multi-agent-collab/).
 
 *Tutorials are being developed and will be released progressively. Star the repository to get notified of updates!*
