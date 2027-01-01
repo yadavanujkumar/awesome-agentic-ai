@@ -1,5 +1,5 @@
 # Core dependencies (matches current blueprint implementation)
-pydantic>=2.7.0
+pydantic>=2.14.4
 python-dotenv>=1.0.0
 
 # Optional integrations (uncomment when wiring live APIs)
