@@ -834,3 +834,27 @@ class MessageValidator:
 ---
 
 This guide provides a comprehensive foundation for implementing robust communication protocols in multi-agent AI systems. The patterns and examples can be adapted to specific frameworks and use cases while maintaining consistency and reliability.
+
+
+---
+
+## 🆕 Late 2026 Specification Updates (MCP & A2A under AAIF)
+
+Both **Model Context Protocol (MCP)** and **Agent2Agent (A2A)** are governed under the Linux Foundation's **Agentic AI Foundation (AAIF)** and operate as complementary layers:
+
+- **MCP (Vertical / Agent-to-Tools)**: Connects an agent to external tools, databases, APIs, and data sources.
+- **A2A (Horizontal / Agent-to-Agent)**: Enables opaque, cross-vendor agents to discover each other and delegate tasks.
+
+### Model Context Protocol (MCP) — `2026-07-28` Release
+
+- **Stateless Core**: Shifted from stateful bidirectional sessions to a stateless request/response model — simplifying horizontal scaling behind Kubernetes and standard load balancers.
+- **Header-Based Routing**: Carries `Mcp-Method` and `Mcp-Name` directly in HTTP headers so API gateways can route and enforce auth policies without parsing JSON bodies.
+- **Multi Round-Trip Requests (MRTR) & MCP Tasks**: Supports asynchronous server-to-client interactions (sampling/elicitation) and long-running tool jobs via pollable task endpoints (`tasks/get`, `tasks/update`, `tasks/cancel`).
+- **Cacheable Lists & OAuth Hardening**: `tools/list` responses are cacheable; OAuth 2.0 resource indicators (**RFC 8707**) and stricter token scoping are built into Tier 1 Python and TypeScript SDKs.
+
+### Agent2Agent (A2A) — `1.0.0` Production Release
+
+- **Opacity Principle**: Remote agents expose capabilities without leaking internal prompts, memory, LLM choice, or private tool definitions.
+- **Agent Cards (`/.well-known/agent.json`)**: Standardized signed discovery manifest describing supported modalities (text, files, structured data) and endpoints.
+- **Protocol Bindings**: Standardized **REST, gRPC, and JSON-RPC** over HTTP with **Server-Sent Events (SSE)** for streaming progress updates.
+- **Task Lifecycle**: Explicit state machine for delegating, monitoring, and canceling cross-runtime or cross-organization tasks.

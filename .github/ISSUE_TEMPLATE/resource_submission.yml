@@ -1,0 +1,33 @@
+name: Add / Update Resource
+about: Suggest a new framework, paper, tool, tutorial, or report a broken/outdated entry
+title: "[Resource]: "
+labels: enhancement
+
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Resource URL
+      placeholder: https://example.com
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Framework / SDK
+        - Protocol (MCP / A2A)
+        - Tutorial / Guide
+        - Security / Evals / Sandboxing
+        - Paper / Benchmark
+        - Broken or Outdated Link
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Why this belongs in awesome-agentic-ai
+      description: 1-2 sentences describing what it does and why it is current and maintained.
+    validations:
+      required: true

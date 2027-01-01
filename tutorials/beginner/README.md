@@ -134,8 +134,8 @@ Learn how to deploy your agent for real-world use.
 ### Environment Setup
 ```bash
 # Clone the repository
-git clone https://github.com/yadavanujkumar/Agentic-AI-Resources.git
-cd Agentic-AI-Resources/tutorials/beginner
+git clone https://github.com/yadavanujkumar/awesome-agentic-ai.git
+cd awesome-agentic-ai/tutorials/beginner
 
 # Create virtual environment
 python -m venv venv

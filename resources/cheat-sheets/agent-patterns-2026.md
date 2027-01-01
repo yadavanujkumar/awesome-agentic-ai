@@ -194,7 +194,7 @@ class ResearchResult(BaseModel):
 # Define type-safe agent with structured output
 research_agent = Agent(
     'openai:gpt-4o',
-    result_type=ResearchResult,  # Enforced type safety
+    output_type=ResearchResult,  # Enforced type safety
     system_prompt='You are a research assistant.'
 )
 
@@ -755,7 +755,7 @@ class ResearchResult(BaseModel):
 # Type-safe agent definition
 research_agent = Agent(
     model='openai:gpt-4o',
-    result_type=ResearchResult,
+    output_type=ResearchResult,
     system_prompt='You are a research assistant.'
 )
 
@@ -1108,7 +1108,7 @@ class ResearchFindings(BaseModel):
 # Production research agent with structured outputs
 research_agent = Agent(
     'claude-4-opus',  # Claude for long context (200K tokens)
-    result_type=ResearchFindings,
+    output_type=ResearchFindings,
     system_prompt="""You are an academic research assistant.
     Analyze papers to extract key claims with evidence.
     Rate consensus based on agreement across sources.

@@ -40,26 +40,27 @@ cd "$project_name"
 echo "📁 Created project directory: $project_name"
 
 # Create virtual environment
-echo "🔧 Creating virtual environment..."
-python3 -m venv venv
-source venv/bin/activate
+echo "🔧 Creating virtual environment (.venv)..."
+python3 -m venv .venv
+source .venv/bin/activate
 
 # Upgrade pip
 echo "⬆️ Upgrading pip..."
 pip install --upgrade pip
 
-# Install core packages
+# Install core packages (modern late-2026 stack)
 echo "📦 Installing core AI agent packages..."
-pip install langchain langchain-community langchain-openai
-pip install pyautogen
+pip install langchain langchain-community langchain-openai langgraph
+pip install openai-agents
 pip install crewai
 pip install llama-index
 pip install pydantic pydantic-ai
-pip install openai anthropic
+pip install openai anthropic google-genai google-adk
+pip install mcp
 
 # Install development tools
 echo "🛠️ Installing development tools..."
-pip install streamlit gradio chainlit jupyter langsmith python-dotenv
+pip install streamlit gradio chainlit jupyter langsmith langfuse python-dotenv
 
 # Install optional monitoring & safety tools
 echo "📊 Installing monitoring and utility tools..."
@@ -247,50 +248,38 @@ if __name__ == "__main__":
     main()
 EOF
 
-# AutoGen example
-cat > examples/simple_autogen_chat.py << 'EOF'
+# PydanticAI example (v2 API)
+cat > examples/simple_pydantic_ai_agent.py << 'EOF'
 """
-Simple AutoGen Multi-Agent Example
-Two agents having a conversation to solve a problem using pyautogen.
+Simple PydanticAI Type-Safe Agent Example
+Demonstrates structured output validation with output_type / result.output.
 """
 
 import os
 from dotenv import load_dotenv
-import autogen
+from pydantic import BaseModel
+from pydantic_ai import Agent
 
-# Load environment variables
 load_dotenv()
+
+class LearningPlan(BaseModel):
+    steps: list[str]
+    recommendation: str
 
 def main():
     if not os.getenv("OPENAI_API_KEY"):
         print("❌ Please set your OPENAI_API_KEY in the .env file")
         return
-    
-    config_list = [
-        {
-            "model": "gpt-4o-mini",
-            "api_key": os.getenv("OPENAI_API_KEY")
-        }
-    ]
-    
-    assistant = autogen.AssistantAgent(
-        name="Assistant",
-        system_message="You are a helpful AI assistant skilled in problem-solving and analysis.",
-        llm_config={"config_list": config_list}
+
+    agent = Agent(
+        "openai:gpt-4o-mini",
+        output_type=LearningPlan,
+        system_prompt="You are a concise, practical AI engineering mentor."
     )
-    
-    user_proxy = autogen.UserProxyAgent(
-        name="User",
-        human_input_mode="NEVER",
-        max_consecutive_auto_reply=3,
-        code_execution_config=False
-    )
-    
-    print("🤖 Starting AutoGen conversation...")
-    user_proxy.initiate_chat(
-        assistant,
-        message="Help me create a brief 3-step plan for learning AI agents."
-    )
+
+    print("🤖 Running PydanticAI structured agent...")
+    result = agent.run_sync("Create a brief 3-step plan for learning AI agents.")
+    print(result.output.model_dump_json(indent=2))
 
 if __name__ == "__main__":
     main()
@@ -400,7 +389,12 @@ if api_key:
             st.markdown(prompt)
         
         with st.chat_message("assistant"):
-            response = f"Echo Agent Response (Model: {model}): {prompt}"
+            try:
+                from langchain_openai import ChatOpenAI
+                llm = ChatOpenAI(model=model, temperature=temperature, api_key=api_key)
+                response = llm.invoke(prompt).content
+            except Exception as exc:
+                response = f"Error calling model ({model}): {exc}"
             st.markdown(response)
             st.session_state.messages.append({"role": "assistant", "content": response})
 else:
@@ -426,7 +420,7 @@ Welcome to your AI agent development environment! This project is set up with mo
 
 1. **Activate the virtual environment:**
    ```bash
-   source venv/bin/activate
+   source .venv/bin/activate
    ```
 
 2. **Set up your API keys:**
@@ -440,8 +434,8 @@ Welcome to your AI agent development environment! This project is set up with mo
    # Safe LangChain agent with arithmetic tool
    python examples/simple_langchain_agent.py
    
-   # AutoGen multi-agent conversation
-   python examples/simple_autogen_chat.py
+   # Type-safe PydanticAI structured output agent
+   python examples/simple_pydantic_ai_agent.py
    
    # CrewAI team collaboration
    python examples/simple_crewai_team.py
@@ -490,7 +484,7 @@ echo "📁 Project created in: $(pwd)"
 echo ""
 echo "🔧 Next steps:"
 echo "1. cd $project_name"
-echo "2. source venv/bin/activate"
+echo "2. source .venv/bin/activate"
 echo "3. cp .env.example .env"
 echo "4. Edit .env with your API keys"
 echo "5. python examples/simple_langchain_agent.py"

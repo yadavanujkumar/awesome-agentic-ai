@@ -50,7 +50,7 @@ class OrderAnalysis(BaseModel):
     growth_rate: float
 
 # Type-safe agent with guaranteed output structure
-agent = Agent('openai:gpt-4o-mini', result_type=OrderAnalysis)
+agent = Agent('openai:gpt-4o-mini', output_type=OrderAnalysis)
 
 # Output is always OrderAnalysis - no parsing needed
 result = agent.run_sync('Analyze Q4 2024 sales data')

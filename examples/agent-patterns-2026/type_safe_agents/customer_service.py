@@ -46,10 +46,10 @@ class CustomerServiceAgent:
     """Type-safe customer service agent with PydanticAI"""
     
     def __init__(self, model_name: str = 'openai:gpt-4o-mini'):
-        # Initialize the agent with type-safe deps and result type
+        # Initialize the agent with type-safe deps and output_type (PydanticAI v2 API)
         self.agent = Agent(
             model=model_name,
-            result_type=CustomerResponse,
+            output_type=CustomerResponse,
             deps_type=dict,
             system_prompt=self._get_system_prompt()
         )
@@ -90,11 +90,10 @@ class CustomerServiceAgent:
             
             Please provide a helpful response with appropriate actions and escalation assessment.
             """,
-            message_history=[],
             deps=context
         )
         
-        return response.data
+        return response.output
 
 
 # Usage example and testing

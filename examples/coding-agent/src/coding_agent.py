@@ -75,30 +75,31 @@ if __name__ == "__main__":
             })
             return {"status": "failed", "findings": findings}
 
-        # Check for dangerous patterns
-        if "eval(" in code or "exec(" in code:
-            findings.append({
-                "severity": "critical",
-                "category": "security",
-                "message": "Use of dangerous built-in 'eval' or 'exec' detected.",
-                "suggestion": "Replace with ast.literal_eval or safe arithmetic parser."
-            })
-
-        if "debug=True" in code:
-            findings.append({
-                "severity": "major",
-                "category": "security",
-                "message": "Debug mode enabled in Flask app (insecure for production).",
-                "suggestion": "Set debug=False or use environment variable flags."
-            })
-
-        if "except:" in code:
-            findings.append({
-                "severity": "minor",
-                "category": "code-quality",
-                "message": "Bare except clause detected.",
-                "suggestion": "Specify explicit exception types (e.g., except Exception:)."
-            })
+        # AST-based security & quality checks (avoids false positives in comments/strings)
+        tree = ast.parse(code)
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in {"eval", "exec"}:
+                findings.append({
+                    "severity": "critical",
+                    "category": "security",
+                    "message": f"Dangerous built-in call '{node.func.id}()' detected at line {node.lineno}.",
+                    "suggestion": "Replace with ast.literal_eval or a safe AST expression parser."
+                })
+            elif isinstance(node, ast.keyword) and node.arg == "debug":
+                if isinstance(node.value, ast.Constant) and node.value.value is True:
+                    findings.append({
+                        "severity": "major",
+                        "category": "security",
+                        "message": f"Debug mode enabled (debug=True) at line {node.lineno}.",
+                        "suggestion": "Set debug=False or drive it from an environment variable."
+                    })
+            elif isinstance(node, ast.ExceptHandler) and node.type is None:
+                findings.append({
+                    "severity": "minor",
+                    "category": "code-quality",
+                    "message": f"Bare except clause detected at line {node.lineno}.",
+                    "suggestion": "Specify explicit exception types (e.g., except Exception:)."
+                })
 
         if not findings:
             findings.append({

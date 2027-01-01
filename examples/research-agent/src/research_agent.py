@@ -19,14 +19,18 @@ class ResearchAgent:
         ]
 
     def gather_sources(self, sub_questions: List[str]) -> List[Dict[str, str]]:
-        """Gather verified sources and evidence for each sub-question"""
+        """Return offline stub sources for each sub-question.
+
+        Note: Replace this method with a real search/retrieval tool (e.g., arXiv API,
+        MCP search server, or Tavily) in production so citations are genuinely retrieved.
+        """
         sources = []
         for i, question in enumerate(sub_questions, 1):
             sources.append({
                 "sub_question": question,
-                "title": f"Academic and Industry Synthesis #{i}",
-                "url": f"https://arxiv.org/abs/2602.{1000 + i}",
-                "key_finding": f"Strong empirical evidence supporting distributed agent coordination for '{question}'."
+                "title": f"[Offline Demo Source #{i}] Replace with live search result",
+                "url": "https://arxiv.org/list/cs.AI/recent",
+                "key_finding": f"Simulated finding placeholder for '{question}'. Connect a live retrieval tool for real evidence."
             })
         return sources
 

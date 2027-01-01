@@ -1,4 +1,6 @@
-# March 2026 Agent Patterns Example
+# March 2026 Agent Patterns Example (Historical Archive)
+
+> **Note:** Preserved as a historical snapshot. Some model IDs, SDK names, and version numbers below (`google-generativeai`, `LangGraph v3.1`, `DeepSeek-R2`, `claude-4-1-20260301`, `gemini-3.0-ultra`) are speculative or superseded. For current production builds, use `google-genai`, `langchain.agents.create_agent`, PydanticAI `output_type`/`result.output`, Microsoft Agent Framework 1.0, and MCP `2026-07-28`.
 
 This example demonstrates the latest AI agent patterns and architectures introduced in March 2026, including GPT-5 powered agents, human-in-the-loop workflows with LangGraph v3.1, graph-based memory with Mem0 v0.4, DeepSeek-R2 cost-effective reasoning, and mixed-model multi-agent systems.
 

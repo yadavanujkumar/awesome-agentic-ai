@@ -1,4 +1,6 @@
-# March 2026 Model Selection Guide
+# March 2026 Model Selection Guide (Historical / Archived)
+
+> **Note:** This document is preserved for historical reference and contains early-2026 speculative model names, pricing estimates, and unverified benchmark figures. Always verify current model IDs, context windows, and pricing directly on official provider docs (OpenAI, Anthropic, Google AI / Vertex AI, Mistral, DeepSeek). Use the unified **`google-genai`** SDK (`pip install google-genai`) instead of deprecated `google-generativeai`, and PydanticAI's **`output_type` / `result.output`** instead of `result_type`.
 
 A quick-reference guide for choosing the right LLM for your agentic AI use case.
 
@@ -125,13 +127,15 @@ response = client.messages.create(
 ```
 
 ```python
-# Google Gemini 3.0 Ultra
-pip install google-generativeai>=0.10.0
-import google.generativeai as genai
+# Google Gemini (unified google-genai SDK — replaces deprecated google-generativeai)
+pip install google-genai
+from google import genai
 
-genai.configure(api_key="YOUR_API_KEY")
-model = genai.GenerativeModel("gemini-3.0-ultra")
-response = model.generate_content("Your agent prompt")
+client = genai.Client()  # Reads GEMINI_API_KEY from environment
+response = client.models.generate_content(
+    model="gemini-2.5-flash",  # Replace with your target Gemini model ID
+    contents="Your agent prompt",
+)
 ```
 
 ```python
@@ -173,7 +177,7 @@ All major providers now offer prompt caching. Cache system prompts, documentatio
 For tasks requiring planning, multi-step execution, or complex decision-making, o3-mini v2 or DeepSeek-R2 often outperform larger non-reasoning models at lower cost.
 
 ### Use Structured Outputs Everywhere
-GPT-5, Claude 4.1, and Gemini 3.0 all support native JSON/structured output. Use `response_format` or `result_type` (PydanticAI) to eliminate output parsing errors.
+GPT-5, Claude 4.1, and Gemini 3.0 all support native JSON/structured output. Use `response_format` or `output_type` (PydanticAI v2) to eliminate output parsing errors.
 
 ### Consider Latency vs. Cost Trade-offs
 - Real-time/interactive agents: GPT-4o-mini or Claude 4.1 (lowest latency)

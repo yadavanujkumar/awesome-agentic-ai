@@ -38,7 +38,7 @@ pip install pydantic-ai==0.5.0           # Latest release
 pip install mem0ai==0.3.0                # Latest memory layer
 pip install anthropic>=0.50.0            # Claude 4 support
 pip install openai>=1.70.0               # o3 + enhanced Realtime API
-pip install google-generativeai>=0.9.0   # Gemini 3.0 Pro
+pip install google-genai                  # Unified Gemini SDK
 pip install langchain>=0.3.20
 pip install langgraph>=3.0.0
 pip install deepagents>=0.2.0            # NEW: Deep Agents framework

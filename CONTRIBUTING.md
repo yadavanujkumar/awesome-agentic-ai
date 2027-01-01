@@ -163,8 +163,8 @@ Contributors will be recognized in:
 ## 💬 Getting Help
 
 - **Questions**: Open an issue with the "question" label
-- **Discussions**: Use GitHub Discussions for broader topics
-- **Chat**: Join our community Discord (link in main README)
+- **Discussions**: Use [GitHub Discussions](https://github.com/yadavanujkumar/awesome-agentic-ai/discussions) for broader topics
+- **Issues**: Report bugs or propose features via [GitHub Issues](https://github.com/yadavanujkumar/awesome-agentic-ai/issues)
 
 ## 📜 Code of Conduct
 
