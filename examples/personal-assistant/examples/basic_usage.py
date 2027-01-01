@@ -7,6 +7,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from src.personal_assistant import PersonalAssistant
 
+
 def main():
     print("🤖 Initializing Personal Assistant...")
     assistant = PersonalAssistant()

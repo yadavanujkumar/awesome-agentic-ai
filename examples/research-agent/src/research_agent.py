@@ -6,6 +6,7 @@ Performs multi-step query planning, knowledge synthesis, citation extraction, an
 from datetime import datetime, timezone
 from typing import Any, Dict, List
 
+
 class ResearchAgent:
     def __init__(self, model_name: str = "gpt-4o-mini"):
         self.model_name = model_name

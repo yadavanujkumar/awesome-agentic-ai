@@ -1,6 +1,7 @@
 """Email triage and drafting tool"""
 from typing import Any, Dict, List
 
+
 class EmailTool:
     def __init__(self):
         self._outbox: List[Dict[str, Any]] = []

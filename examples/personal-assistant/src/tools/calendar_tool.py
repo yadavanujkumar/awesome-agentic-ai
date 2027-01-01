@@ -1,6 +1,7 @@
 """Calendar management tool for scheduling and conflict checking"""
 from typing import Any, Dict, List
 
+
 class CalendarTool:
     def __init__(self):
         # In-memory store for events

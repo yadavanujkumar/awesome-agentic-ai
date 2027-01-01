@@ -8,6 +8,7 @@ import ast
 import os
 from typing import Any, Dict, Optional
 
+
 class CodingAgent:
     def __init__(self, model_name: str = "gpt-4o-mini", api_key: Optional[str] = None):
         self.model_name = model_name

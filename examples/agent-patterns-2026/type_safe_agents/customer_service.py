@@ -154,7 +154,7 @@ async def main():
             print(f"Escalation Required: {response.escalation_required}")
 
             if response.suggested_actions:
-                print(f"\nSuggested Actions:")
+                print("\nSuggested Actions:")
                 for action in response.suggested_actions:
                     print(f"  - {action}")
 

@@ -6,6 +6,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from src.orchestrator import MultiAgentOrchestrator
 
+
 def main():
     orchestrator = MultiAgentOrchestrator()
     print("🤝 Initializing Multi-Agent Collaboration Session...\n")

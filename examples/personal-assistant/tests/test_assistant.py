@@ -6,6 +6,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from src.personal_assistant import PersonalAssistant
 
+
 def test_calendar_scheduling():
     assistant = PersonalAssistant()
     res = assistant.process_request("Schedule team sync tomorrow at 10 AM")

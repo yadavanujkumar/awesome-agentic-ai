@@ -6,6 +6,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from src.research_agent import ResearchAgent
 
+
 def main():
     agent = ResearchAgent()
     topic = "Model Context Protocol (MCP) in Multi-Agent Production Systems"

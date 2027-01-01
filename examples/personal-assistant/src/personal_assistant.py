@@ -12,6 +12,7 @@ from src.tools.search_tool import SearchTool
 from src.tools.task_tool import TaskTool
 from src.utils.config import AssistantConfig
 
+
 class PersonalAssistant:
     def __init__(self, config: Optional[AssistantConfig] = None):
         self.config = config or AssistantConfig.from_env()
